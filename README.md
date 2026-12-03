@@ -1,28 +1,31 @@
-# System zarządzania drużyną piłkarską
+# System zarządzania drużyną piłkarską (PHP + MySQL, XAMPP)
 
-Aplikacja webowa do prowadzenia listy zawodników, statystyk, tabeli strzelców i terminarza meczów. Projekt wykorzystuje Node.js, Express i SQLite.
+## Instalacja
+1. Skopiuj folder `druzyna-php` do `C:\xampp\htdocs\` (np. `C:\xampp\htdocs\druzyna-php`).
+2. W XAMPP uruchom **Apache** i **MySQL**.
+3. W phpMyAdmin (`http://localhost/phpmyadmin`) wybierz **Import** i wczytaj `baza.sql`
+   (tworzy bazę `druzyna` z tabelami `players` i `matches` oraz danymi startowymi).
+4. Otwórz `http://localhost/druzyna-php/`.
 
-## Wymagania zaliczeniowe
-1. Repozytorium i opis projektu — `README.md`.
-2. Przypadki użycia — pliki `diagram-przypadkow-uzycia*.md` oraz `docs/przypadki-uzycia/`.
-3. Diagramy aktywności — `diagramy/png/` i źródła Graphviz.
-4. Diagramy sekwencji — `diagramy/png/` i źródła Graphviz.
-5. Diagram klas — `diagramy/png/04_diagram_klas.png`.
-6. Diagram ERD — `diagramy/png/03_erd_baza_danych.png`.
-7. Dokumentacja — `docs/Dokumentacja_projektu.pdf`, `.docx` i `.md`.
+Dane połączenia (domyślnie `root`, bez hasła) są w `config.php`.
 
-## Uruchomienie
-W katalogu z `package.json` wykonaj:
-```bash
-npm install
-npm start
-```
-Następnie otwórz `http://localhost:3000`.
+## Administrator
+Po instalacji wejdź na `http://localhost/druzyna-php/login.php` na komputerze z XAMPP.
+Przy pierwszym wejściu ustawiasz login i hasło. Goście mogą tylko przeglądać;
+dodawanie, edycja i usuwanie wymagają zalogowania. Hasło zmienisz w zakładce **Konto**.
+Zapomniane hasło: w phpMyAdmin usuń wiersz z tabeli `admins` i ustaw konto od nowa.
 
-Baza `database.db` tworzy się automatycznie. Nie dodawaj `node_modules/` ani `database.db` do repozytorium.
+## Funkcje
+- Zawodnicy: lista, dodawanie, edycja, usuwanie
+- Statystyki: sumy, najlepsi zawodnicy, podsumowanie wg pozycji, gole na mecz
+- Tabela strzelców
+- Terminarz: lista, dodawanie, edycja, usuwanie meczów (wynik `-` = mecz zaplanowany)
+- Start: bilans meczów (wynik zapisuj jako nasze:przeciwnika), najbliższe mecze, ostatnie wyniki, strzelcy
+- Wyszukiwanie i sortowanie w tabelach
 
-## Ważne ograniczenia
-- Brak logowania i autoryzacji.
-- Edycja zawodników i meczów jest dostępna przez API PUT, ale nie przez formularz WWW.
-- Tabele `players` i `matches` są niezależne — nie mają relacji ani kluczy obcych.
-- Testy opisane w dokumentacji są planem; wyniki należy uzupełnić po faktycznym wykonaniu.
+## Pliki
+`config.php` połączenie · `lib.php` wspólne funkcje i układ strony · `index.php`, `zawodnicy.php`,
+`statystyki.php`, `strzelcy.php`, `terminarz.php` strony · `assets/style.css` styl · `baza.sql` baza
+
+## Ograniczenia
+Tabele `players` i `matches` są niezależne (bez kluczy obcych).
